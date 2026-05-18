@@ -17,7 +17,6 @@ public class ItemController {
     private List<Item> items = new ArrayList<>();
     private AtomicLong nextId = new AtomicLong(1);
 
-    // Hỗ trợ XML
     @JacksonXmlRootElement(localName = "item")
     static class Item {
 
@@ -59,7 +58,6 @@ public class ItemController {
         }
     }
 
-    // POST tạo item mới
     @PostMapping
     public ResponseEntity<Item> createItem(@RequestBody Item item) {
 
@@ -67,11 +65,9 @@ public class ItemController {
 
         items.add(item);
 
-        // Trả về 201 Created
         return new ResponseEntity<>(item, HttpStatus.CREATED);
     }
 
-    // GET item theo ID
     @GetMapping("/{id}")
     public ResponseEntity<Item> getItemById(@PathVariable Long id) {
 
@@ -79,7 +75,6 @@ public class ItemController {
                 .filter(i -> i.getId().equals(id))
                 .findFirst();
 
-        // Trả về 404 nếu không tồn tại
         if (existingItem.isEmpty()) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
@@ -87,7 +82,6 @@ public class ItemController {
         return new ResponseEntity<>(existingItem.get(), HttpStatus.OK);
     }
 
-    // PUT cập nhật item
     @PutMapping("/{id}")
     public ResponseEntity<Item> updateItem(
             @PathVariable Long id,
@@ -97,7 +91,6 @@ public class ItemController {
                 .filter(i -> i.getId().equals(id))
                 .findFirst();
 
-        // Trả về 404 nếu item không tồn tại
         if (existingItem.isEmpty()) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
@@ -110,7 +103,6 @@ public class ItemController {
         return new ResponseEntity<>(item, HttpStatus.OK);
     }
 
-    // DELETE item
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteItem(@PathVariable Long id) {
 
@@ -118,14 +110,12 @@ public class ItemController {
                 .filter(i -> i.getId().equals(id))
                 .findFirst();
 
-        // Trả về 404 nếu item không tồn tại
         if (existingItem.isEmpty()) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
         items.remove(existingItem.get());
 
-        // Trả về 204 No Content
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 }
